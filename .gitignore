@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+.env
+.env.*
+*.log
+*.mp4
+*.mov
+*.webm
+.DS_Store
+Thumbs.db

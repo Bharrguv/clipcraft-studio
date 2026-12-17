@@ -1,0 +1,18 @@
+{
+  "name": "@clipcraft/media-engine",
+  "module": "./src/index.ts",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@clipcraft/timeline-schema": "workspace:*",
+    "mediabunny": "^1.0.0"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.5"
+  }
+}

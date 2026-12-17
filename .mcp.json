@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "clipcraft": {
+      "command": "bun",
+      "args": ["run", "D:/ClipCraft_studio/apps/mcp-server/src/index.ts"]
+    }
+  }
+}
