@@ -30,9 +30,13 @@ export default function ClipCraftStudio() {
     };
   }, []);
 
-
+  
   useEffect(() => {
-    if (!project) return;
+    const isLocalHost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    if (!isLocalHost || !project) return;
+
     const serialized = JSON.stringify(project);
     if (serialized === lastSyncedJsonRef.current) return;
     lastSyncedJsonRef.current = serialized;
@@ -44,9 +48,12 @@ export default function ClipCraftStudio() {
     }).catch(() => {});
   }, [project]);
 
- 
+  
   useEffect(() => {
-    if (!project || isPlaying) return;
+    const isLocalHost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    if (!isLocalHost || !project || isPlaying) return;
 
     const interval = setInterval(async () => {
       try {
@@ -59,7 +66,6 @@ export default function ClipCraftStudio() {
           lastSyncedJsonRef.current = incoming;
           setProject(data.project);
 
-        
           const videoClips = data.project.clips.filter(
             (c) => c.type === "video",
           );
@@ -74,15 +80,12 @@ export default function ClipCraftStudio() {
             }
           }
         }
-      } catch {
-       
-      }
+      } catch {}
     }, 800);
 
     return () => clearInterval(interval);
   }, [project, isPlaying]);
 
- 
   useEffect(() => {
     if (isPlaying || !project || !canvasRef.current || !compositorRef.current)
       return;
@@ -93,7 +96,6 @@ export default function ClipCraftStudio() {
     compositorRef.current.renderFrame(project, currentTime, ctx);
   }, [project, currentTime, isPlaying]);
 
-  
   const togglePlayback = async () => {
     if (!project || !compositorRef.current) return;
 
@@ -113,7 +115,6 @@ export default function ClipCraftStudio() {
     setIsPlaying(true);
   };
 
- 
   useEffect(() => {
     if (!isPlaying || !project || !canvasRef.current || !compositorRef.current)
       return;
@@ -145,7 +146,6 @@ export default function ClipCraftStudio() {
 
       if (cancelled) return;
 
-     
       if (now - lastUiSync > 65) {
         lastUiSync = now;
         setCurrentTime(Number(nextTime.toFixed(2)));
@@ -209,8 +209,6 @@ export default function ClipCraftStudio() {
     setProject(initialProject);
     setSelectedClipId("clip_main");
   };
-
- 
 
   const handleSplitAtPlayhead = () => {
     if (!project) return;
@@ -343,7 +341,6 @@ export default function ClipCraftStudio() {
 
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col justify-between p-4 gap-4 select-none">
-     
       <header className="w-full flex items-center justify-between border-b border-zinc-800 pb-3">
         <div className="flex items-center gap-3">
           <span className="w-3 h-3 rounded-full bg-amber-400" />
@@ -373,9 +370,7 @@ export default function ClipCraftStudio() {
         </div>
       </header>
 
-      
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-       
         <div className="lg:col-span-4 bg-zinc-900/70 border border-zinc-800 rounded-xl p-4 flex flex-col gap-4 self-stretch">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
             Edit & Motion Tools
@@ -430,7 +425,6 @@ export default function ClipCraftStudio() {
           </div>
         </div>
 
-       
         <div className="lg:col-span-4 flex flex-col items-center justify-center">
           <canvas
             ref={canvasRef}
@@ -452,7 +446,6 @@ export default function ClipCraftStudio() {
           </div>
         </div>
 
-       
         <div className="lg:col-span-4 bg-zinc-900/70 border border-zinc-800 rounded-xl p-4 self-stretch flex flex-col">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
             Live Scene Graph JSON
@@ -465,7 +458,6 @@ export default function ClipCraftStudio() {
         </div>
       </div>
 
-     
       <div className="w-full bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 flex flex-col gap-2">
         <div className="flex items-center justify-between text-[11px] text-zinc-400">
           <span>
@@ -475,7 +467,6 @@ export default function ClipCraftStudio() {
           <span>Selected: {selectedClipId ?? "None"}</span>
         </div>
 
-       
         <div
           onClick={async (e) => {
             if (!project || totalDuration <= 0) return;
@@ -493,7 +484,6 @@ export default function ClipCraftStudio() {
           }}
           className="relative w-full h-28 bg-zinc-950 rounded-lg border border-zinc-800 overflow-hidden cursor-pointer flex flex-col justify-center gap-2 p-2"
         >
-          
           {totalDuration > 0 && (
             <div
               style={{ left: `${(currentTime / totalDuration) * 100}%` }}
@@ -501,7 +491,6 @@ export default function ClipCraftStudio() {
             />
           )}
 
-        
           <div className="relative w-full h-9 bg-zinc-900/60 rounded">
             {project?.clips
               .filter((c) => c.type === "kinetic-text")
@@ -527,7 +516,6 @@ export default function ClipCraftStudio() {
               ))}
           </div>
 
-        
           <div className="relative w-full h-11 bg-zinc-900/60 rounded">
             {project?.clips
               .filter((c) => c.type === "video")
